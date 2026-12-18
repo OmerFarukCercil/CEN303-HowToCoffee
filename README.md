@@ -87,7 +87,26 @@ If a photo cannot load, the card shows `img/placeholder.svg`.
 
 ## Screenshots
 
-TODO: phone and desktop screenshots of every page.
+Desktop screenshots use the light theme. Phone screenshots use the dark theme, and the phone
+form shows the validation errors after pressing "Send recipe" with empty fields.
+
+### Home
+
+| Desktop | Phone |
+|---|---|
+| ![Home page on desktop](screenshots/home-desktop.jpg) | ![Home page on a phone](screenshots/home-phone.jpg) |
+
+### Recipes
+
+| Desktop | Phone |
+|---|---|
+| ![Recipes page on desktop](screenshots/recipes-desktop.jpg) | ![Recipes page on a phone](screenshots/recipes-phone.jpg) |
+
+### Share a Recipe
+
+| Desktop | Phone |
+|---|---|
+| ![Share a Recipe form on desktop](screenshots/submit-desktop.jpg) | ![Share a Recipe form on a phone, showing errors](screenshots/submit-phone.jpg) |
 
 ## Use of AI tools
 
@@ -99,7 +118,8 @@ I used Claude (Anthropic), an AI assistant, in Claude Code:
   recipe cards, search and filter, favorites, ratio calculator and form validation.
 - **Content:** Claude drafted the home page text and the recipe data, based on well-known recipes.
 - **Images:** Claude resized and cropped the photos I chose from Pexels.
-- **Testing:** Claude tested the pages in an automated browser while writing them.
+- **Testing:** Claude tested the pages in an automated browser while writing them, and took the
+  screenshots.
 - **Guides:** Claude wrote study guides explaining each file, which I used to learn the code.
 
 My part: TODO: describe honestly what you did, for example choosing the topic, reviewing and
