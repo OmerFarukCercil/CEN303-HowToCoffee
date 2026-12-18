@@ -68,7 +68,9 @@
     </section>
 
     <section class="container" aria-label="Recipe list">
-      <!-- Loading and error messages are written here by JavaScript -->
+      <!-- "Showing 3 of 9 recipes", updated by JavaScript after each filter -->
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <!-- Loading, error and "no results" messages are written here by JavaScript -->
       <p class="status" id="status" role="status" hidden></p>
       <!-- Recipe cards are created here with createElement -->
       <div class="card-grid" id="recipe-grid"></div>

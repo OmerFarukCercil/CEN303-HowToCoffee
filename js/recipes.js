@@ -8,6 +8,13 @@ const RECIPES_URL = "data/recipes.json";
 
 const statusMessage = document.getElementById("status");
 const recipeGrid = document.getElementById("recipe-grid");
+const resultCount = document.getElementById("result-count");
+const searchInput = document.getElementById("search-input");
+const methodFilter = document.getElementById("method-filter");
+
+// The full list from the JSON file. Filters always start from this list,
+// so clearing the search brings every recipe back.
+let allRecipes = [];
 
 // ---------- Loading / error messages ----------
 function showStatus(text, type) {
@@ -25,9 +32,9 @@ function hideStatus() {
 async function loadRecipes() {
   showStatus("Loading recipes...", "loading");
   try {
-    const recipes = await fetchJson(RECIPES_URL); // defined in main.js
+    allRecipes = await fetchJson(RECIPES_URL); // defined in main.js
     hideStatus();
-    renderRecipes(recipes);
+    applyFilters();
   } catch (error) {
     console.error(error);
     showStatus("Could not load the recipes. Please try again later.", "error");
@@ -155,11 +162,43 @@ function renderRecipes(recipes) {
   });
 }
 
-// TODO 2: search and filter
-//   - Keep the full list in a variable (e.g. allRecipes) after loading.
-//   - Listen to "input" on #search-input and "change" on #method-filter.
-//   - Filter with allRecipes.filter(...) and call renderRecipes(filtered).
-//   - Tip: compare in lowercase: name.toLowerCase().includes(query.toLowerCase())
+// ---------- Search and filter ----------
+
+// All the text a search can match, in lowercase:
+// name, method, source, description, grind and tags.
+function getSearchableText(recipe) {
+  return [
+    recipe.name,
+    recipe.method,
+    recipe.author,
+    recipe.description,
+    recipe.grind,
+    ...recipe.tags,
+  ].join(" ").toLowerCase();
+}
+
+function matchesFilters(recipe, searchText, method) {
+  const matchesMethod = method === "all" || recipe.method === method;
+  const matchesSearch = getSearchableText(recipe).includes(searchText);
+  return matchesMethod && matchesSearch;
+}
+
+// Reads the controls, filters the full list and redraws the cards.
+function applyFilters() {
+  const searchText = searchInput.value.trim().toLowerCase();
+  const method = methodFilter.value;
+
+  const visibleRecipes = allRecipes.filter((recipe) =>
+    matchesFilters(recipe, searchText, method)
+  );
+
+  resultCount.textContent = `Showing ${visibleRecipes.length} of ${allRecipes.length} recipes`;
+  renderRecipes(visibleRecipes);
+}
+
+// "input" runs on every key press; "change" runs when a new method is chosen.
+searchInput.addEventListener("input", applyFilters);
+methodFilter.addEventListener("change", applyFilters);
 
 // TODO 3: favorites
 //   - Store favorite recipe ids in localStorage as JSON:

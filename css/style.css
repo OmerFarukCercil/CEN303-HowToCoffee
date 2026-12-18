@@ -400,6 +400,12 @@ summary:focus-visible {
   font-weight: 600;
 }
 
+/* "Showing 3 of 9 recipes" */
+.result-count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+}
+
 /* Loading / error message */
 .status {
   padding: var(--space-md);
