@@ -11,10 +11,37 @@ const recipeGrid = document.getElementById("recipe-grid");
 const resultCount = document.getElementById("result-count");
 const searchInput = document.getElementById("search-input");
 const methodFilter = document.getElementById("method-filter");
+const favoritesOnlyCheckbox = document.getElementById("favorites-only");
 
 // The full list from the JSON file. Filters always start from this list,
 // so clearing the search brings every recipe back.
 let allRecipes = [];
+
+// ---------- Favorites (saved in localStorage) ----------
+const FAVORITES_STORAGE_KEY = "howtocoffee-favorites";
+
+// localStorage only stores text, so the list of ids is saved as JSON text.
+// A Set is a list without duplicates, with quick has/add/delete.
+function loadFavoriteIds() {
+  try {
+    const savedText = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    const savedIds = JSON.parse(savedText);
+    return new Set(Array.isArray(savedIds) ? savedIds : []);
+  } catch {
+    // Storage blocked or broken data: start with no favorites.
+    return new Set();
+  }
+}
+
+function saveFavoriteIds() {
+  try {
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...favoriteIds]));
+  } catch {
+    // Saving failed: favorites still work until the page is closed.
+  }
+}
+
+const favoriteIds = loadFavoriteIds();
 
 // ---------- Loading / error messages ----------
 function showStatus(text, type) {
@@ -39,6 +66,39 @@ async function loadRecipes() {
     console.error(error);
     showStatus("Could not load the recipes. Please try again later.", "error");
   }
+}
+
+// Updates the button's look and text. CSS styles the "is-favorite" class.
+function updateFavoriteButton(button, isFavorite) {
+  button.classList.toggle("is-favorite", isFavorite);
+  button.setAttribute("aria-pressed", String(isFavorite));
+  button.textContent = isFavorite ? "★ Saved" : "☆ Save";
+}
+
+function createFavoriteButton(recipe) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "favorite-button";
+  button.setAttribute("aria-label", `Save ${recipe.name} to favorites`);
+  updateFavoriteButton(button, favoriteIds.has(recipe.id));
+
+  button.addEventListener("click", () => {
+    if (favoriteIds.has(recipe.id)) {
+      favoriteIds.delete(recipe.id);
+    } else {
+      favoriteIds.add(recipe.id);
+    }
+    saveFavoriteIds();
+
+    if (favoritesOnlyCheckbox.checked) {
+      // Showing favorites only: an unsaved recipe must disappear.
+      applyFilters();
+    } else {
+      updateFavoriteButton(button, favoriteIds.has(recipe.id));
+    }
+  });
+
+  return button;
 }
 
 // ---------- Recipe cards ----------
@@ -141,18 +201,19 @@ function createRecipeCard(recipe) {
     createElementWithText("p", "card-author", `Source: ${recipe.author}`),
     createElementWithText("p", "card-description", recipe.description),
     createFactList(recipe),
-    createStepList(recipe)
+    createStepList(recipe),
+    createFavoriteButton(recipe)
   );
 
   card.append(createRecipeImage(recipe), body);
   return card;
 }
 
-function renderRecipes(recipes) {
+function renderRecipes(recipes, emptyMessage) {
   recipeGrid.replaceChildren();
 
   if (recipes.length === 0) {
-    showStatus("No recipes found. Try another search or method.", "empty");
+    showStatus(emptyMessage, "empty");
     return;
   }
 
@@ -177,33 +238,35 @@ function getSearchableText(recipe) {
   ].join(" ").toLowerCase();
 }
 
-function matchesFilters(recipe, searchText, method) {
+function matchesFilters(recipe, searchText, method, favoritesOnly) {
   const matchesMethod = method === "all" || recipe.method === method;
   const matchesSearch = getSearchableText(recipe).includes(searchText);
-  return matchesMethod && matchesSearch;
+  const matchesFavorites = !favoritesOnly || favoriteIds.has(recipe.id);
+  return matchesMethod && matchesSearch && matchesFavorites;
 }
 
 // Reads the controls, filters the full list and redraws the cards.
 function applyFilters() {
   const searchText = searchInput.value.trim().toLowerCase();
   const method = methodFilter.value;
+  const favoritesOnly = favoritesOnlyCheckbox.checked;
 
   const visibleRecipes = allRecipes.filter((recipe) =>
-    matchesFilters(recipe, searchText, method)
+    matchesFilters(recipe, searchText, method, favoritesOnly)
   );
 
+  const emptyMessage = favoritesOnly && favoriteIds.size === 0
+    ? "You have no favorites yet. Press Save on a recipe to add one."
+    : "No recipes found. Try another search or method.";
+
   resultCount.textContent = `Showing ${visibleRecipes.length} of ${allRecipes.length} recipes`;
-  renderRecipes(visibleRecipes);
+  renderRecipes(visibleRecipes, emptyMessage);
 }
 
-// "input" runs on every key press; "change" runs when a new method is chosen.
+// "input" runs on every key press; "change" runs when a new method is chosen
+// or the checkbox is ticked.
 searchInput.addEventListener("input", applyFilters);
 methodFilter.addEventListener("change", applyFilters);
-
-// TODO 3: favorites
-//   - Store favorite recipe ids in localStorage as JSON:
-//       localStorage.setItem("howtocoffee-favorites", JSON.stringify(ids))
-//   - Toggle a class on the favorite button with classList.
-//   - Use #favorites-only to show only favorites.
+favoritesOnlyCheckbox.addEventListener("change", applyFilters);
 
 loadRecipes();

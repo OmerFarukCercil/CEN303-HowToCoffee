@@ -400,6 +400,27 @@ summary:focus-visible {
   font-weight: 600;
 }
 
+/* Favorite button: outlined, filled when saved (.is-favorite added by JS) */
+.favorite-button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.favorite-button:hover,
+.favorite-button.is-favorite {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
 /* "Showing 3 of 9 recipes" */
 .result-count {
   margin: 0 0 var(--space-md);
