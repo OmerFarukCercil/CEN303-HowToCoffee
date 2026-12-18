@@ -77,9 +77,9 @@ Photos from [Pexels](https://www.pexels.com), free to use under the
 |---|---|
 | `img/photos/v60.jpg` | [userpascal](https://www.pexels.com/photo/32391648/) |
 | `img/photos/aeropress.jpg` | [Marta Dzedyshko](https://www.pexels.com/photo/7451858/) |
-| `img/photos/chemex.jpg` | [Khadijah](https://www.pexels.com/photo/17470883/) |
+| `img/photos/chemex.jpg` | [Khadijah Karaca](https://www.pexels.com/photo/17470883/) |
 | `img/photos/kalita.jpg` | [Diana Reyes](https://www.pexels.com/photo/34508594/) |
-| `img/photos/french-press.jpg` | [pudinx](https://www.pexels.com/photo/12247242/) |
+| `img/photos/french-press.jpg` | [Rodrigo Pereira](https://www.pexels.com/photo/12247242/) |
 | `img/photos/moka-pot.jpg` | [Jonathan Borba](https://www.pexels.com/photo/28613082/) |
 | `img/photos/iced-coffee.jpg` | [Esra Nur Kalay](https://www.pexels.com/photo/13302014/) |
 
