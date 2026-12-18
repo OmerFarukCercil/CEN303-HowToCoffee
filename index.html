@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HowToCoffee: a beginner-friendly guide to brewing specialty coffee at home.">
+  <title>Home | HowToCoffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">HowToCoffee</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="menu-icon"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="submit.html">Share a Recipe</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Great coffee at home, one pour at a time</h1>
+        <p>Simple, tested recipes for V60, AeroPress, Chemex and more, written for beginners.</p>
+        <a class="button" href="recipes.html">Browse recipes</a>
+      </div>
+    </section>
+
+    <!-- TODO (yours): "Why brew at home?" / basics section (grind, ratio, water temp) -->
+
+    <!-- TODO (yours): ratio calculator
+         Coffee grams + ratio -> water grams, updated with the "input" event. -->
+
+    <!-- TODO (yours): featured recipes (could reuse the card rendering from recipes.js) -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 HowToCoffee. CEN303 Final Project.</p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="submit.html">Share a Recipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
