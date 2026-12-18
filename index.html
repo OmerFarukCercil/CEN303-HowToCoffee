@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,12 +42,51 @@
       </div>
     </section>
 
-    <!-- TODO (yours): "Why brew at home?" / basics section (grind, ratio, water temp) -->
+    <section class="section" aria-labelledby="basics-title">
+      <div class="container">
+        <h2 id="basics-title">The four basics</h2>
+        <p class="section-intro">Most bad cups come from one of these. Change one at a time.</p>
+        <div class="basics-grid">
+          <article class="basic">
+            <h3>Ratio</h3>
+            <p>Grams of water for each gram of coffee. Start at 1:15 to 1:17 for filter coffee. Lower numbers make a stronger cup.</p>
+          </article>
+          <article class="basic">
+            <h3>Grind size</h3>
+            <p>Finer grinds brew faster and taste stronger. If your coffee is sour, grind finer. If it is bitter, grind coarser.</p>
+          </article>
+          <article class="basic">
+            <h3>Water temperature</h3>
+            <p>Use water just off the boil, 90 to 100 °C. Hotter water brings out more flavor, which suits lighter roasts.</p>
+          </article>
+          <article class="basic">
+            <h3>Fresh beans</h3>
+            <p>Coffee tastes best within about a month of roasting. Buy whole beans and grind them right before brewing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <!-- TODO (yours): ratio calculator
-         Coffee grams + ratio -> water grams, updated with the "input" event. -->
-
-    <!-- TODO (yours): featured recipes (could reuse the card rendering from recipes.js) -->
+    <section class="section" aria-labelledby="calculator-title">
+      <div class="container narrow">
+        <h2 id="calculator-title">Ratio calculator</h2>
+        <p class="section-intro">Enter how much coffee you have, and get the water you need.</p>
+        <form class="calculator" id="ratio-calculator">
+          <div class="form-field">
+            <label for="coffee-grams">Coffee (grams)</label>
+            <input type="number" id="coffee-grams" name="coffee-grams"
+                   min="1" max="200" step="0.5" value="20" inputmode="decimal">
+          </div>
+          <div class="form-field">
+            <label for="ratio">Ratio: <span id="ratio-value">1:15</span></label>
+            <input type="range" id="ratio" name="ratio" min="10" max="18" step="0.5" value="15">
+          </div>
+          <output class="calculator-result" id="calculator-result" for="coffee-grams ratio">
+            Use 300 g of water.
+          </output>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

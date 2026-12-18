@@ -288,6 +288,69 @@ summary:focus-visible {
   max-width: 60ch;
 }
 
+/* Home page sections */
+.section {
+  padding: var(--space-lg) 0;
+}
+
+.section-intro {
+  color: var(--color-text-muted);
+  margin-top: 0;
+}
+
+.basics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.basic {
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.basic h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.basic p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Ratio calculator */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calculator input[type="range"] {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--color-primary);
+}
+
+.calculator-result {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.calculator-result.is-error {
+  color: var(--color-error);
+}
+
 /* ---------- 7. Card grid (CSS Grid) ---------- */
 .card-grid {
   display: grid;
@@ -563,6 +626,10 @@ textarea.invalid {
     align-items: flex-end;
   }
 
+  .basics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
@@ -578,6 +645,10 @@ textarea.invalid {
 @media (min-width: 900px) {
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .basics-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   /* No hamburger on desktop: the menu is always visible in a row */
