@@ -70,8 +70,20 @@ API key are used.
 Recipe sources: Tetsu Kasuya's 4:6 method, and James Hoffmann's V60, AeroPress and French Press
 techniques from his YouTube videos. The other recipes are common versions of classic methods.
 
-Photos: TODO: list where each photo comes from (your own, or Pexels/Unsplash with the
-photographer's name). Until a photo is added, the card shows `img/placeholder.svg`.
+Photos from [Pexels](https://www.pexels.com), free to use under the
+[Pexels license](https://www.pexels.com/license/). I resized and cropped them for the site.
+
+| Photo | Photographer |
+|---|---|
+| `img/photos/v60.jpg` | [userpascal](https://www.pexels.com/photo/32391648/) |
+| `img/photos/aeropress.jpg` | [Marta Dzedyshko](https://www.pexels.com/photo/7451858/) |
+| `img/photos/chemex.jpg` | [Khadijah](https://www.pexels.com/photo/17470883/) |
+| `img/photos/kalita.jpg` | [Diana Reyes](https://www.pexels.com/photo/34508594/) |
+| `img/photos/french-press.jpg` | [pudinx](https://www.pexels.com/photo/12247242/) |
+| `img/photos/moka-pot.jpg` | [Jonathan Borba](https://www.pexels.com/photo/28613082/) |
+| `img/photos/iced-coffee.jpg` | [Esra Nur Kalay](https://www.pexels.com/photo/13302014/) |
+
+If a photo cannot load, the card shows `img/placeholder.svg`.
 
 ## Screenshots
 
@@ -86,6 +98,7 @@ I used Claude (Anthropic), an AI assistant, in Claude Code:
 - **Code:** Claude wrote the HTML pages, the stylesheet and all JavaScript files, including the
   recipe cards, search and filter, favorites, ratio calculator and form validation.
 - **Content:** Claude drafted the home page text and the recipe data, based on well-known recipes.
+- **Images:** Claude resized and cropped the photos I chose from Pexels.
 - **Testing:** Claude tested the pages in an automated browser while writing them.
 - **Guides:** Claude wrote study guides explaining each file, which I used to learn the code.
 

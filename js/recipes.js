@@ -126,8 +126,8 @@ function createRecipeImage(recipe) {
   image.className = "card-image";
   image.src = recipe.image;
   image.alt = recipe.alt;
-  image.width = 400;
-  image.height = 300;
+  image.width = 700;
+  image.height = 700;
   image.loading = "lazy";
 
   // If the photo is missing, show a placeholder instead of a broken image.
