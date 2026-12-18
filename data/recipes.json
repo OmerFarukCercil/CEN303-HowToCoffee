@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tetsu-4-6",
+    "name": "Tetsu Kasuya's 4:6 Method",
+    "method": "V60",
+    "author": "Tetsu Kasuya",
+    "dose": 20,
+    "water": 300,
+    "grind": "Coarse",
+    "temperature": 92,
+    "totalTime": "3:30",
+    "difficulty": "Easy",
+    "iced": false,
+    "image": "img/tetsu-4-6.jpg",
+    "alt": "Hot water being poured over coffee grounds in a V60 dripper",
+    "description": "Five equal pours. The first two control sweetness and acidity, the last three control strength.",
+    "steps": [
+      { "time": "0:00", "action": "Pour to 60 g", "waterTotal": 60 },
+      { "time": "0:45", "action": "Pour to 120 g", "waterTotal": 120 },
+      { "time": "1:30", "action": "Pour to 180 g", "waterTotal": 180 },
+      { "time": "2:15", "action": "Pour to 240 g", "waterTotal": 240 },
+      { "time": "2:45", "action": "Pour to 300 g", "waterTotal": 300 }
+    ]
+  },
+  {
+    "id": "example-template",
+    "name": "Replace me with your recipe",
+    "method": "AeroPress",
+    "author": "You",
+    "dose": 15,
+    "water": 250,
+    "grind": "Medium-fine",
+    "temperature": 85,
+    "totalTime": "2:00",
+    "difficulty": "Easy",
+    "iced": false,
+    "image": "img/example.jpg",
+    "alt": "Describe what is in the photo",
+    "description": "One or two sentences about the recipe.",
+    "steps": [
+      { "time": "0:00", "action": "First step", "waterTotal": 50 }
+    ]
+  }
+]
