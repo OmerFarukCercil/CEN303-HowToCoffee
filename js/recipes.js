@@ -1,7 +1,7 @@
 // =========================================================
 // recipes.js - recipes page
-// Boilerplate: loading the JSON with loading/error states.
-// YOUR PART: rendering cards, search/filter, favorites (see TODOs below).
+// Loads the recipes from JSON (with loading/error states)
+// and creates a card for each one with createElement.
 // =========================================================
 
 const RECIPES_URL = "data/recipes.json";
@@ -34,20 +34,125 @@ async function loadRecipes() {
   }
 }
 
-// =========================================================
-// YOUR PART
-// =========================================================
+// ---------- Recipe cards ----------
+const PLACEHOLDER_IMAGE = "img/placeholder.svg";
 
-// TODO 1: renderRecipes(recipes)
-//   - Clear the grid first: recipeGrid.replaceChildren();
-//   - For each recipe, build a card with document.createElement:
-//       <article class="card"> with an <img> (src + alt), <h3> name,
-//       method, ratio, time, and a favorite button.
-//   - Put text in with .textContent (never innerHTML).
-//   - Add the card with recipeGrid.append(card).
-//   - If the list is empty, show a "No recipes found" message.
+// Small helper: creates an element, gives it a class and text.
+// Text always goes in with textContent, never innerHTML.
+function createElementWithText(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) {
+    element.className = className;
+  }
+  element.textContent = text;
+  return element;
+}
+
+// 20 g of coffee and 300 g of water -> "1:15"
+function formatRatio(dose, water) {
+  const ratio = water / dose;
+  return `1:${Math.round(ratio * 10) / 10}`;
+}
+
+function createRecipeImage(recipe) {
+  const image = document.createElement("img");
+  image.className = "card-image";
+  image.src = recipe.image;
+  image.alt = recipe.alt;
+  image.width = 400;
+  image.height = 300;
+  image.loading = "lazy";
+
+  // If the photo is missing, show a placeholder instead of a broken image.
+  image.addEventListener("error", () => {
+    if (!image.src.endsWith(PLACEHOLDER_IMAGE)) {
+      image.src = PLACEHOLDER_IMAGE;
+    }
+  }, { once: true });
+
+  return image;
+}
+
+// A list of label/value pairs: Ratio 1:15, Grind Coarse, ...
+function createFactList(recipe) {
+  const facts = [
+    ["Ratio", formatRatio(recipe.dose, recipe.water)],
+    ["Coffee", `${recipe.dose} g`],
+    ["Water", `${recipe.water} g at ${recipe.temperature} °C`],
+    ["Grind", recipe.grind],
+    ["Time", recipe.totalTime],
+    ["Level", recipe.difficulty],
+  ];
+
+  const list = document.createElement("dl");
+  list.className = "card-facts";
+
+  facts.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.append(
+      createElementWithText("dt", "", label),
+      createElementWithText("dd", "", value)
+    );
+    list.append(item);
+  });
+
+  return list;
+}
+
+// The steps are hidden inside <details> until the user opens them.
+function createStepList(recipe) {
+  const details = document.createElement("details");
+  details.className = "card-steps";
+  details.append(createElementWithText("summary", "", "Show steps"));
+
+  const list = document.createElement("ol");
+  recipe.steps.forEach((step) => {
+    const item = document.createElement("li");
+    item.append(
+      createElementWithText("span", "step-time", step.time),
+      createElementWithText("span", "", step.action)
+    );
+    list.append(item);
+  });
+
+  details.append(list);
+  return details;
+}
+
+function createRecipeCard(recipe) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  const methodLabel = recipe.iced ? `${recipe.method} · Iced` : recipe.method;
+
+  body.append(
+    createElementWithText("p", "card-method", methodLabel),
+    createElementWithText("h2", "card-title", recipe.name),
+    createElementWithText("p", "card-author", `Source: ${recipe.author}`),
+    createElementWithText("p", "card-description", recipe.description),
+    createFactList(recipe),
+    createStepList(recipe)
+  );
+
+  card.append(createRecipeImage(recipe), body);
+  return card;
+}
+
 function renderRecipes(recipes) {
-  // write your code here
+  recipeGrid.replaceChildren();
+
+  if (recipes.length === 0) {
+    showStatus("No recipes found. Try another search or method.", "empty");
+    return;
+  }
+
+  hideStatus();
+  recipes.forEach((recipe) => {
+    recipeGrid.append(createRecipeCard(recipe));
+  });
 }
 
 // TODO 2: search and filter

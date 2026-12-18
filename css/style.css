@@ -88,7 +88,8 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -295,8 +296,10 @@ textarea:focus-visible {
   padding-bottom: var(--space-xl);
 }
 
-/* Base card: style the inside of your cards yourself */
+/* Card: a Flexbox column inside each grid cell */
 .card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -308,6 +311,93 @@ textarea:focus-visible {
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-border);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  flex: 1;
+}
+
+.card-body p {
+  margin: 0;
+}
+
+.card-method {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.card-author,
+.card-description {
+  color: var(--color-text-muted);
+}
+
+.card-author {
+  font-size: 0.9rem;
+}
+
+/* Facts: a small two-column Grid of label/value pairs */
+.card-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
+}
+
+.card-facts dt {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.card-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Steps (hidden in <details> until opened) */
+.card-steps summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.card-steps summary:hover {
+  color: var(--color-primary-hover);
+}
+
+.card-steps ol {
+  margin: var(--space-sm) 0 0;
+  padding-left: 1.25rem;
+}
+
+.card-steps li {
+  margin-bottom: var(--space-xs);
+}
+
+.step-time {
+  display: inline-block;
+  min-width: 3.5rem;
+  font-weight: 600;
 }
 
 /* Loading / error message */
